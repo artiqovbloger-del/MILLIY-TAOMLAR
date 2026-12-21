@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ikki Kitob — O‘zbek va Yevropa Taomlari</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="table-scene">
+    <!-- Yuqori qisqa boshqaruv paneli (faqat kitobga qaytganda ko'rinadi) -->
+    <header class="top-bar" id="topBar" hidden>
+      <button type="button" class="btn-back" id="backToBooksBtn">
+        ← Stolga qaytish (Kitoblar)
+      </button>
+      <div class="active-book-badge" id="activeBookBadge"></div>
+      <button type="button" class="btn-cart" id="openCartBtn">
+        Buyurtma <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <!-- 1-BOSQICH: STOL USTIDAGI IKKITA KITOB -->
+    <main class="books-stage" id="booksStage">
+      <div class="books-grid">
+        <!-- 1-KITOB: O'ZBEK TAOMLARI -->
+        <button
+          type="button"
+          class="book-card book-uzbek"
+          data-book="uzbek"
+          aria-label="O'zbek taomlari kitobini ochish"
+        >
+          <div class="book-spine"></div>
+          <div class="book-cover">
+            <div class="book-pattern"></div>
+            <span class="book-tag">MILLIY MEROS</span>
+            <h1 class="book-title">O‘zbek<br />Taomlari</h1>
+            <p class="book-subtitle">Palov, manti, somsa, lag‘mon va boshqa an’anaviy taomlar</p>
+            <div class="book-footer">
+              <span id="uzbekCountLabel">0 ta taom</span>
+              <span class="open-hint">Kitobni ochish →</span>
+            </div>
+          </div>
+          <div class="book-pages"></div>
+        </button>
+
+        <!-- 2-KITOB: YEVROPA TAOMLARI -->
+        <button
+          type="button"
+          class="book-card book-europe"
+          data-book="europe"
+          aria-label="Yevropa taomlari kitobini ochish"
+        >
+          <div class="book-spine"></div>
+          <div class="book-cover">
+            <div class="book-pattern"></div>
+            <span class="book-tag">KLASSIK OSHXONA</span>
+            <h2 class="book-title">Yevropa<br />Taomlari</h2>
+            <p class="book-subtitle">Steyk, pasta, pizza, risotto va mashhur yevropa taomlari</p>
+            <div class="book-footer">
+              <span id="europeCountLabel">0 ta taom</span>
+              <span class="open-hint">Kitobni ochish →</span>
+            </div>
+          </div>
+          <div class="book-pages"></div>
+        </button>
+      </div>
+    </main>
+
+    <!-- 2-BOSQICH: TANLANGAN KITOB SAHIFASI (TAOMLAR RO'YXATI) -->
+    <section class="menu-book-view" id="menuBookView" hidden>
+      <div class="menu-header">
+        <div>
+          <h1 class="menu-heading" id="menuHeading">Taomlar</h1>
+          <p class="menu-description" id="menuDescription"></p>
+        </div>
+
+        <div class="menu-controls">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Taom nomini qidiring..."
+            autocomplete="off"
+          />
+          <div class="category-pills" id="categoryPills"></div>
+        </div>
+      </div>
+
+      <div class="dishes-grid" id="dishesGrid"></div>
+    </section>
+  </div>
+
+  <!-- TAOM BATAFSIL KO'RISH MODALI -->
+  <div class="modal-backdrop" id="dishModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalDishTitle">
+      <button type="button" class="modal-close" id="closeDishModal" aria-label="Yopish">✕</button>
+      <div class="modal-media">
+        <img id="modalDishImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span class="dish-category-badge" id="modalDishCategory"></span>
+        <h3 class="modal-title" id="modalDishTitle"></h3>
+        <p class="modal-desc" id="modalDishDesc"></p>
+        <div class="modal-meta">
+          <span id="modalDishTime"></span>
+          <span id="modalDishWeight"></span>
+        </div>
+        <div class="modal-ingredients">
+          <strong>Tarkibi:</strong>
+          <p id="modalDishIngredients"></p>
+        </div>
+        <div class="modal-bottom">
+          <strong class="modal-price" id="modalDishPrice"></strong>
+          <button type="button" class="btn-primary" id="modalAddToCartBtn">
+            Savatchaga qo‘shish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUYURTMA (SAVATCHA) MODALI -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal-card cart-card" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <button type="button" class="modal-close" id="closeCartModal" aria-label="Yopish">✕</button>
+      <h3 class="cart-title" id="cartTitle">Tanlangan taomlar</h3>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <div class="cart-total-row">
+          <span>Jami summa:</span>
+          <strong id="cartTotalPrice">0 so‘m</strong>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="btn-secondary" id="clearCartBtn">Tozalash</button>
+          <button type="button" class="btn-primary" id="checkoutBtn">Buyurtmani rasmiylashtirish</button>
+        </div>
+        <p class="checkout-message" id="checkoutMessage" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
